@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WolF MoDDinG · Jailbreak y modding de consolas en español</title>
+<meta name="description" content="Tutoriales, payloads y herramientas para liberar tu PS5, PS4, PS3, Switch y Xbox. Todo en español y siempre actualizado.">
+<meta property="og:title" content="WolF MoDDinG 🐺">
+<meta property="og:description" content="Jailbreak y modding de consolas en español: tutoriales, payloads y herramientas siempre actualizadas.">
+<meta property="og:image" content="https://wolfmodding.github.io/img/wolf.jpg">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root {
+    --fondo: #07090d; --panel: #0e131a; --panel2: #141b24; --borde: #1f2a36;
+    --verde: #39ff14; --texto: #e8eef5; --suave: #8b98a8; --morado: #6d4aff; --rojo: #ff3b3b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(900px 500px at 15% -10%, #6d4aff33, transparent 60%),
+                radial-gradient(800px 500px at 100% 0%, #39ff1422, transparent 60%); }
+  a { color: var(--verde); text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; border-radius: 8px; }
+  .envolver { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  header { padding: 46px 0 10px; text-align: center; }
+  header img.banner { width: min(640px, 92%); filter: drop-shadow(0 0 24px #39ff1440); }
+  h1 { margin: 18px 0 6px; font-size: clamp(28px, 4.6vw, 48px); letter-spacing: -.5px; }
+  h1 span { color: var(--verde); text-shadow: 0 0 18px #39ff1466; }
+  .sub { color: var(--suave); margin: 0 auto; max-width: 660px; font-size: 17px; }
+  .consolas { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .consolas span { background: var(--panel); border: 1px solid var(--borde); border-radius: 999px; padding: 5px 13px; font-size: 14px; color: var(--suave); }
+  .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .boton { display: inline-flex; align-items: center; gap: 8px; border-radius: 12px; padding: 12px 20px; font-weight: 700; transition: transform .1s, box-shadow .2s; }
+  .boton:hover { transform: translateY(-1px); }
+  .boton.yt { background: var(--rojo); color: #fff; } .boton.yt:hover { box-shadow: 0 0 22px #ff3b3b66; }
+  .boton.tg { background: #229ed9; color: #fff; } .boton.tg:hover { box-shadow: 0 0 22px #229ed966; }
+
+  h2 { margin: 46px 0 14px; font-size: 18px; color: var(--suave); text-transform: uppercase; letter-spacing: 1.5px; }
+  .secciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .seccion { position: relative; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--borde); border-radius: 18px;
+    padding: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--texto); transition: border-color .2s, transform .15s, box-shadow .2s; }
+  a.seccion:hover { border-color: #2f6b2f; transform: translateY(-3px); box-shadow: 0 0 30px #39ff1418; }
+  .seccion .icono { font-size: 34px; line-height: 1; }
+  .seccion h3 { margin: 0; font-size: 21px; }
+  .seccion p { margin: 0; color: #c3cdd8; font-size: 15px; flex: 1; }
+  .seccion .ir { color: var(--verde); font-weight: 700; font-size: 15px; }
+  .etiqueta { position: absolute; top: 18px; right: 18px; border-radius: 8px; padding: 2px 9px; font: 700 12px system-ui, sans-serif; }
+  .etiqueta.nuevo { background: #39ff1418; color: var(--verde); border: 1px solid #39ff1440; }
+  .etiqueta.pronto { background: #6d4aff22; color: #b9a8ff; border: 1px solid #6d4aff55; }
+  .seccion.proximamente { border-style: dashed; opacity: .75; }
+
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .video { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; color: var(--texto); transition: border-color .2s, transform .15s; }
+  .video:hover { border-color: var(--rojo); transform: translateY(-2px); }
+  .video img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
+  .video div { padding: 10px 12px 12px; font-size: 14.5px; font-weight: 600; }
+  .video small { display: block; color: var(--suave); font-weight: 400; margin-top: 4px; }
+  .mas { text-align: center; margin-top: 16px; }
+
+  footer { margin-top: 56px; border-top: 1px solid var(--borde); padding: 30px 0 40px; text-align: center; color: var(--suave); font-size: 14px; }
+  .redes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .redes a { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 8px 14px; color: var(--texto); }
+  .redes a:hover { border-color: var(--verde); }
+  .aviso { max-width: 720px; margin: 10px auto 0; font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="envolver">
+  <img class="banner" src="img/banner.png" alt="WolF MoDDinG">
+  <h1>Bienvenido a <span>WolF MoDDinG</span></h1>
+  <p class="sub">Jailbreak y modding de consolas en español. Tutoriales paso a paso, payloads y herramientas siempre en su última versión.</p>
+  <div class="consolas"><span>PS5</span><span>PS4</span><span>PS3</span><span>Switch</span><span>Xbox</span></div>
+  <div class="cta">
+    <a class="boton yt" href="https://www.youtube.com/@WolfModding?sub_confirmation=1">▶️ Suscríbete en YouTube</a>
+    <a class="boton tg" href="https://t.me/+C61zcm7-pHRmZjY0">✈️ Archivos en Telegram</a>
+  </div>
+</header>
+
+<main class="envolver">
+  <h2>Secciones</h2>
+  <div class="secciones">
+    <a class="seccion" href="ps5-payloads/">
+      <span class="etiqueta nuevo">NUEVO</span>
+      <span class="icono">🎮</span>
+      <h3>PS5 Payloads</h3>
+      <p>Fuente para el Payload Manager con <b id="n-payloads">todos los</b> payloads de PS5, revisados cada día y con su tutorial.</p>
+      <span class="ir">Entrar →</span>
+    </a>
+    <a class="seccion" href="https://t.me/+C61zcm7-pHRmZjY0">
+      <span class="icono">📁</span>
+      <h3>Archivos de cada vídeo</h3>
+      <p>Todo lo que uso en los tutoriales, listo para descargar y actualizado solo cuando sale una versión nueva.</p>
+      <span class="ir">Ir a Telegram →</span>
+    </a>
+    <div class="seccion proximamente">
+      <span class="etiqueta pronto">PRÓXIMAMENTE</span>
+      <span class="icono">🧰</span>
+      <h3>Más consolas</h3>
+      <p>Herramientas y guías de PS4, PS3, Switch y Xbox en el mismo sitio.</p>
+    </div>
+  </div>
+
+  <h2>Últimos vídeos</h2>
+  <div class="videos" id="videos" aria-live="polite"></div>
+  <p class="mas"><a href="https://www.youtube.com/@WolfModding/videos">Ver todos los vídeos →</a></p>
+</main>
+
+<footer class="envolver">
+  <div class="redes">
+    <a href="https://www.youtube.com/@WolfModding?sub_confirmation=1">▶️ YouTube</a>
+    <a href="https://t.me/+C61zcm7-pHRmZjY0">✈️ Telegram</a>
+    <a href="https://www.tiktok.com/@wolf_modding">🎵 TikTok</a>
+    <a href="https://www.instagram.com/wolf_modding">📸 Instagram</a>
+    <a href="https://x.com/ModdingWolf">✖️ X</a>
+    <a href="https://kick.com/wolf-modding">🟢 Kick</a>
+  </div>
+  <p>© WolF MoDDinG 🐺 · Hecho para la comunidad.</p>
+  <p class="aviso">Contenido con fines educativos y para consolas de tu propiedad. No apoyamos la piratería. Úsalo bajo tu propia responsabilidad.</p>
+</footer>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fecha = f => f.split("-").reverse().join("/");
+fetch("videos.json").then(r => r.json()).then(vs => {
+  document.getElementById("videos").innerHTML = vs.map(v => `<a class="video" href="https://youtu.be/${esc(v.id)}">
+    <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy">
+    <div>${esc(v.titulo)}<small>📅 ${fecha(esc(v.fecha))}</small></div></a>`).join("");
+}).catch(() => {});
+fetch("ps5-payloads/payloads.json").then(r => r.json()).then(c => {
+  document.getElementById("n-payloads").textContent = c.payloads.length;
+}).catch(() => {});
+</script>
+</body>
+</html>
